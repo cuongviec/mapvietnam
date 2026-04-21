@@ -1,0 +1,57 @@
+services:
+  # ── Tạo PMTiles (chạy một lần) ──────────────────────────────────────────
+  planetiler:
+    image: ghcr.io/onthegomap/planetiler:latest
+    container_name: vietnam-planetiler
+    profiles: ["generate"]
+    volumes:
+      - ./data:/data
+    environment:
+      JAVA_TOOL_OPTIONS: "-Xmx6g"
+    command: >
+      --area=vietnam
+      --output=/data/vietnam.pmtiles
+      --download
+      --maxzoom=14
+
+  # ── Nominatim (geocoding local) ──────────────────────────────────────────
+  nominatim:
+    image: mediagis/nominatim:4.4
+    container_name: vietnam-nominatim
+    profiles: ["run"]
+    volumes:
+      - nominatim-data:/var/lib/postgresql/14/main
+      - ./data/sources/vietnam.osm.pbf:/nominatim/src/vietnam.osm.pbf
+    environment:
+      PBF_PATH: /nominatim/src/vietnam.osm.pbf
+      FREEZE: "true"
+      NOMINATIM_PASSWORD: nominatim
+    ports:
+      - "8090:8080"
+    shm_size: "1gb"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:8080/search?q=hanoi&format=json"]
+      interval: 30s
+      timeout: 10s
+      retries: 10
+      start_period: 300s
+
+  # ── Frontend (Nginx + static + proxy) ───────────────────────────────────
+  frontend:
+    image: nginx:1.25-alpine
+    container_name: vietnam-map-frontend
+    profiles: ["run"]
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro
+      - ./data:/srv/mapdata:ro
+      - ./frontend/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - "3000:80"
+    depends_on:
+      - nominatim
+    restart: unless-stopped
+
+volumes:
+  nominatim-data:
+    driver: local

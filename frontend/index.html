@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bản đồ Việt Nam - OpenStreetMap</title>
+  <link rel="stylesheet" href="lib/maplibre-gl.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div id="map"></div>
+
+  <div id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo-row">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 11l19-9-9 19-2-8-8-2z"/>
+        </svg>
+        <span>Bản đồ Việt Nam</span>
+      </div>
+      <p class="subtitle">Vector Tiles · OpenStreetMap</p>
+    </div>
+
+    <div class="sidebar-section">
+      <label class="section-title">Giao diện</label>
+      <div class="layer-list" id="theme-list"></div>
+    </div>
+
+    <div class="sidebar-section">
+      <label class="section-title">Quần đảo Việt Nam</label>
+      <div class="layer-list">
+        <div class="layer-item" id="nav-hoangsa">
+          <span class="layer-dot" style="background:#ef4444"></span>
+          <span>Hoàng Sa (Paracel)</span>
+        </div>
+        <div class="layer-item" id="nav-truongsa">
+          <span class="layer-dot" style="background:#f59e0b"></span>
+          <span>Trường Sa (Spratly)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <label class="section-title">Đường đi</label>
+      <div class="route-box">
+        <div class="route-input-row">
+          <span class="route-dot route-dot--start"></span>
+          <input type="text" id="route-start" placeholder="Điểm xuất phát..." autocomplete="off" />
+        </div>
+        <div class="route-connector"></div>
+        <div class="route-input-row">
+          <span class="route-dot route-dot--end"></span>
+          <input type="text" id="route-end" placeholder="Điểm đến..." autocomplete="off" />
+        </div>
+        <button id="route-btn">Tìm đường</button>
+        <button id="route-clear-btn" style="display:none">Xóa đường</button>
+        <div id="route-info"></div>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <label class="section-title">Tìm kiếm</label>
+      <div class="search-box">
+        <input type="text" id="search-input" placeholder="Nhập địa điểm..." autocomplete="off" />
+        <div id="search-results"></div>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <label class="section-title">Tọa độ</label>
+      <div class="coord-display">
+        <div class="coord-row"><span class="coord-label">Lat</span><span class="coord-value" id="coord-lat">—</span></div>
+        <div class="coord-row"><span class="coord-label">Lng</span><span class="coord-value" id="coord-lng">—</span></div>
+        <div class="coord-row"><span class="coord-label">Zoom</span><span class="coord-value" id="coord-zoom">—</span></div>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="info-box">
+        <p>Nguồn: <a href="https://www.openstreetmap.org" target="_blank">OpenStreetMap</a></p>
+        <p>Tiles: PMTiles · <a href="https://github.com/onthegomap/planetiler" target="_blank">Planetiler</a></p>
+        <p>Render: <a href="https://maplibre.org" target="_blank">MapLibre GL JS</a></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="lib/pmtiles.js"></script>
+  <script src="lib/maplibre-gl.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
